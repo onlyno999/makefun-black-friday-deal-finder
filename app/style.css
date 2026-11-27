@@ -1,0 +1,211 @@
+body {
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 0 16px 48px;
+  font: 17px/1.55 system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #fffdf8;
+}
+
+header {
+  padding: 18px 0 14px;
+  border-bottom: 3px solid #111;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header .tag {
+  float: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #b3261e;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+a {
+  color: #0b5d3b;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 20px 0 8px;
+}
+
+.lede {
+  color: #444;
+  max-width: 62ch;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.controls input,
+.controls select {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 12px;
+  border: 1px solid #999;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.chip-on {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.count {
+  color: #666;
+  font-size: 14px;
+}
+
+.deals {
+  list-style: none;
+  padding: 0;
+}
+
+.deal-row {
+  display: grid;
+  grid-template-columns: 1fr 7em 10em 5em 8em;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5ddd0;
+}
+
+.deal-title {
+  font-weight: 600;
+  color: #111;
+}
+
+.deal-store {
+  color: #555;
+}
+
+.deal-price s {
+  color: #888;
+}
+
+.deal-off {
+  font-weight: 700;
+  color: #b3261e;
+}
+
+.verdict {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.verdict-low {
+  background: #ffe08a;
+  color: #5c3d00;
+}
+
+.verdict-strong {
+  background: #d6ecd9;
+  color: #14532d;
+}
+
+.verdict-good {
+  background: #e3e8ef;
+  color: #334155;
+}
+
+.empty {
+  padding: 16px 0;
+  color: #666;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  max-width: 640px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+.buy {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 18px;
+  background: #0b5d3b;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.fine {
+  color: #666;
+  font-size: 14px;
+}
+
+footer {
+  margin-top: 48px;
+  color: #666;
+  font-size: 14px;
+  border-top: 1px solid #e5ddd0;
+  padding-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .deal-row {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+  .deal-store,
+  .deal-off {
+    grid-column: 1;
+  }
+  .deal-price {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  .verdict {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+  header .tag {
+    display: none;
+  }
+}
