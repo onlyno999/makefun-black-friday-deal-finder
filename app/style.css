@@ -1,32 +1,15 @@
+/* Black Friday Deal Finder — plain, warm, newspaper-like. One column, wide
+   enough for the deal rows, narrow enough to read. Red is the sale colour,
+   green is the link colour; verdict badges carry the judgement. */
+
+/* Page frame */
 body {
+  background: #fffdf8;
+  color: #1a1a1a;
+  font: 17px/1.55 system-ui, sans-serif;
   margin: 0 auto;
   max-width: 900px;
   padding: 0 16px 48px;
-  font: 17px/1.55 system-ui, sans-serif;
-  color: #1a1a1a;
-  background: #fffdf8;
-}
-
-header {
-  padding: 18px 0 14px;
-  border-bottom: 3px solid #111;
-  font-weight: 700;
-  font-size: 20px;
-}
-
-header a {
-  color: inherit;
-  text-decoration: none;
-}
-
-header .tag {
-  float: right;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  background: #b3261e;
-  border-radius: 999px;
-  padding: 3px 10px;
 }
 
 a {
@@ -46,25 +29,57 @@ h1 {
   margin: 20px 0 8px;
 }
 
+/* Masthead (from app/index.html) */
+header {
+  border-bottom: 3px solid #111;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 18px 0 14px;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header .tag {
+  background: #b3261e;
+  border-radius: 999px;
+  color: #fff;
+  float: right;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+}
+
+footer {
+  border-top: 1px solid #e5ddd0;
+  color: #666;
+  font-size: 14px;
+  margin-top: 48px;
+  padding-top: 16px;
+}
+
+/* List page: intro, controls, rows */
 .lede {
   color: #444;
   max-width: 62ch;
 }
 
 .controls {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  align-items: center;
 }
 
 .controls input,
 .controls select {
-  font: inherit;
-  padding: 6px 10px;
+  background: #fff;
   border: 1px solid #bbb;
   border-radius: 8px;
-  background: #fff;
+  font: inherit;
+  padding: 6px 10px;
 }
 
 .chips {
@@ -74,19 +89,19 @@ h1 {
 }
 
 .chip {
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 999px;
+  cursor: pointer;
   font: inherit;
   font-size: 14px;
   padding: 5px 12px;
-  border: 1px solid #999;
-  border-radius: 999px;
-  background: #fff;
-  cursor: pointer;
 }
 
 .chip-on {
   background: #111;
-  color: #fff;
   border-color: #111;
+  color: #fff;
 }
 
 .count {
@@ -100,17 +115,21 @@ h1 {
 }
 
 .deal-row {
-  display: grid;
-  grid-template-columns: 1fr 7em 10em 5em 8em;
-  gap: 12px;
   align-items: baseline;
-  padding: 12px 0;
   border-bottom: 1px solid #e5ddd0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 7em 10em 5em 8em;
+  padding: 12px 0;
+}
+
+.deal-row:hover {
+  background: #fdf3dd;
 }
 
 .deal-title {
-  font-weight: 600;
   color: #111;
+  font-weight: 600;
 }
 
 .deal-store {
@@ -122,16 +141,22 @@ h1 {
 }
 
 .deal-off {
-  font-weight: 700;
   color: #b3261e;
+  font-weight: 700;
 }
 
+.empty {
+  color: #666;
+  padding: 16px 0;
+}
+
+/* Verdict badges */
 .verdict {
+  border-radius: 999px;
   display: inline-block;
   font-size: 13px;
   font-weight: 700;
   padding: 2px 9px;
-  border-radius: 999px;
   white-space: nowrap;
 }
 
@@ -150,15 +175,11 @@ h1 {
   color: #334155;
 }
 
-.empty {
-  padding: 16px 0;
-  color: #666;
-}
-
+/* Single deal page */
 dl {
   display: grid;
-  grid-template-columns: max-content 1fr;
   gap: 6px 16px;
+  grid-template-columns: max-content 1fr;
   max-width: 640px;
 }
 
@@ -171,14 +192,14 @@ dd {
 }
 
 .buy {
+  background: #0b5d3b;
+  border-radius: 8px;
+  color: #fff;
   display: inline-block;
+  font-weight: 700;
   margin-top: 8px;
   padding: 10px 18px;
-  background: #0b5d3b;
-  color: #fff;
-  font-weight: 700;
   text-decoration: none;
-  border-radius: 8px;
 }
 
 .fine {
@@ -186,18 +207,11 @@ dd {
   font-size: 14px;
 }
 
-footer {
-  margin-top: 48px;
-  color: #666;
-  font-size: 14px;
-  border-top: 1px solid #e5ddd0;
-  padding-top: 16px;
-}
-
+/* Phones: stack each row into two columns */
 @media (max-width: 640px) {
   .deal-row {
-    grid-template-columns: 1fr auto;
     gap: 2px 12px;
+    grid-template-columns: 1fr auto;
   }
   .deal-store,
   .deal-off {

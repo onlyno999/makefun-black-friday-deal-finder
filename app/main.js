@@ -1,68 +1,62 @@
-// A deal finder: every deal and a page for each, on hash routes. The deals are in data.js, so the site needs no
-// network to show them; each deal links out to its store.
+// Router and wiring for the finder. Two hash routes:
 //
-//   #/            the list, with search, category chips and sort
-//   #/deal/<id>   one deal
+//   (empty)       the deal list: search, category chips, sort
+//   #/deal/<id>   one deal's page
 //
-// window.__shotReady is false while a page renders and true once it is on screen, so a screenshot script knows when
-// to capture.
+// The list re-renders only its rows when the shopper types, picks a chip or
+// changes the sort, so the search box never loses focus. window.__shotReady
+// is false while a page is being built and true once it is on screen, so a
+// screenshot script knows when to capture.
 
 import { deals } from './data.js';
-import { deal, list, missing, rows } from './views.js';
+import { dealPage, listPage, rowsHtml } from './views.js';
 
-const app = document.getElementById('app');
-let query = '';
-let category = '';
-let sort = 'off';
+const root = document.getElementById('app');
+const state = { q: '', cat: '', sort: 'off' };
 
-function refreshRows() {
-  const shown = app.querySelector('.deals');
-  if (!shown) return;
-  shown.innerHTML = rows(deals, query, category, sort);
-  const count = app.querySelector('#count');
-  if (count) {
-    const n = shown.querySelectorAll('.deal-row').length;
-    count.textContent = `${n} of ${deals.length} deals`;
-  }
+function paintRows() {
+  const list = root.querySelector('.deals');
+  if (!list) return;
+  list.innerHTML = rowsHtml(deals, state.q, state.cat, state.sort);
+  const count = root.querySelector('#count');
+  if (count) count.textContent = `${list.querySelectorAll('.deal-row').length} of ${deals.length} deals`;
 }
 
-function render() {
+function go() {
   window.__shotReady = false;
-  const match = location.hash.match(/^#\/deal\/([^/?]+)/);
-  if (match) {
-    const found = deals.find((d) => d.id === decodeURIComponent(match[1]));
+  const m = location.hash.match(/^#\/deal\/([^/?]+)/);
+  if (m) {
+    const found = deals.find((d) => d.id === decodeURIComponent(m[1]));
     document.title = `${found ? found.title : 'Not found'} | Black Friday Deal Finder`;
-    app.innerHTML = found ? deal(found) : missing();
+    root.innerHTML = found ? dealPage(found) : '<h1>Not found</h1><p>There is no deal at this address. <a href="#/">See all deals</a>.</p>';
   } else {
     document.title = 'Black Friday Deal Finder';
-    app.innerHTML = list(deals);
-    const search = app.querySelector('#q');
-    const sortSel = app.querySelector('#sort');
-    search.addEventListener('input', () => {
-      query = search.value;
-      refreshRows();
+    root.innerHTML = listPage(deals);
+    root.querySelector('#q').addEventListener('input', (e) => {
+      state.q = e.target.value;
+      paintRows();
     });
-    sortSel.addEventListener('change', () => {
-      sort = sortSel.value;
-      refreshRows();
+    root.querySelector('#sort').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      paintRows();
     });
-    app.querySelectorAll('.chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        app.querySelectorAll('.chip').forEach((c) => {
-          c.classList.remove('chip-on');
-          c.setAttribute('aria-pressed', 'false');
-        });
-        chip.classList.add('chip-on');
-        chip.setAttribute('aria-pressed', 'true');
-        category = chip.dataset.cat;
-        refreshRows();
+    root.querySelector('.chips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip || chip.classList.contains('chip-on')) return;
+      root.querySelectorAll('.chip').forEach((c) => {
+        c.classList.remove('chip-on');
+        c.setAttribute('aria-pressed', 'false');
       });
+      chip.classList.add('chip-on');
+      chip.setAttribute('aria-pressed', 'true');
+      state.cat = chip.dataset.cat;
+      paintRows();
     });
-    refreshRows();
+    paintRows();
   }
   window.scrollTo(0, 0);
   window.__shotReady = true;
 }
 
-window.addEventListener('hashchange', render);
-render();
+window.addEventListener('hashchange', go);
+go();
