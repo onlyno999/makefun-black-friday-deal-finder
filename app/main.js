@@ -48,8 +48,12 @@ function render() {
     });
     app.querySelectorAll('.chip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        app.querySelectorAll('.chip').forEach((c) => c.classList.remove('chip-on'));
+        app.querySelectorAll('.chip').forEach((c) => {
+          c.classList.remove('chip-on');
+          c.setAttribute('aria-pressed', 'false');
+        });
         chip.classList.add('chip-on');
+        chip.setAttribute('aria-pressed', 'true');
         category = chip.dataset.cat;
         refreshRows();
       });

@@ -55,7 +55,7 @@ export const deals = [
     checked: "2026-11-27T09:10:00Z",
     source: "TradingView/Benzinga Black Friday tech deals, Nov 27",
     verdict: "Strong",
-    note: "$240 off; same size class as the Hisense, $2 more.",
+    note: "$240 off; same size class as the Hisense, $1.99 more.",
   },
   {
     id: "sony-xm5",

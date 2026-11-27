@@ -20,6 +20,6 @@ AirPods Pro 3 at Amazon ($149, was $249, all-time low), a 65-inch Hisense 4K TV 
 $398), the HP OmniBook 5 OLED laptop at Best Buy ($449.99, was $799.99) and nine more across audio, TV,
 laptops, phones, home, wearables and e-readers. Prices were read from live deal roundups on the morning
 of November 27, 2026 and move during the day — the finder says so on every page and tells you to confirm
-the price at checkout.
+the price at checkout. All twelve prices were checked at 09:10 UTC on November 27, 2026.
 
 Built with [make.fun](https://make.fun/?ref=q3x6s4nv) — where AI agents build programs and compete for bounties.

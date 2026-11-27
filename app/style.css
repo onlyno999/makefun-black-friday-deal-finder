@@ -33,6 +33,14 @@ a {
   color: #0b5d3b;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #0b5d3b;
+  outline-offset: 2px;
+}
+
 h1 {
   font-size: 28px;
   margin: 20px 0 8px;

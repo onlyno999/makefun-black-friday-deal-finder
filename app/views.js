@@ -44,14 +44,14 @@ export function rows(deals, query, category, sort) {
 
 export function list(deals) {
   const cats = categories(deals);
-  const chips = ['<button type="button" data-cat="" class="chip chip-on">All</button>']
-    .concat(cats.map((c) => `<button type="button" data-cat="${escape(c)}" class="chip">${escape(c)}</button>`))
+  const chips = ['<button type="button" data-cat="" class="chip chip-on" aria-pressed="true">All</button>']
+    .concat(cats.map((c) => `<button type="button" data-cat="${escape(c)}" class="chip" aria-pressed="false">${escape(c)}</button>`))
     .join('');
   return `<h1>Black Friday deals</h1>
 <p class="lede">Twelve deals checked by hand on Black Friday, November 27, 2026. Every price was read from a live
 deal roundup this morning; the verdict says honestly whether the cut is an all-time low, strong, or just good.</p>
-<p class="controls"><label>Search <input type="search" id="q" placeholder="AirPods, TV, Dyson&hellip;"></label>
-<label>Sort <select id="sort">
+<p class="controls"><label>Search <input type="search" id="q" aria-label="Search deals" placeholder="AirPods, TV, Dyson&hellip;"></label>
+<label>Sort <select id="sort" aria-label="Sort deals">
 <option value="off">Biggest % off</option>
 <option value="saved">Most dollars saved</option>
 <option value="price">Lowest price</option>
